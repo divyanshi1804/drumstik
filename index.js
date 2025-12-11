@@ -1,15 +1,26 @@
+//detecting button press
 var numofdrumstick = document.querySelectorAll(".drum").length;
 for(var i= 0;i< numofdrumstick;i++){
     document.querySelectorAll(".drum")[i].addEventListener("click", function () {
         
         this.style.color = "white";
         var buttoninnerhtml = this.innerHTML;
-        switch (buttoninnerhtml) {
+        makesound(buttoninnerhtml);
+        buttonanimation(buttoninnerhtml);
+                                 //changes color
+    });
+}
+//detecting keypress
+document.addEventListener("keypress",function(event){
+    makesound(event.key);
+    buttonanimation(event.key);
+    
+});
+function makesound(key){
+      switch (key) {
             case "w":
                 var audio = new Audio("sounds/tom-1.mp3");
-                audio.play();
-                
-                break;
+                audio.play(); break;
             case "a":
                 var audio = new Audio("sounds/tom-2.mp3");
                 audio.play(); break;
@@ -32,8 +43,15 @@ for(var i= 0;i< numofdrumstick;i++){
             default:
                 console.log(this.innerHTML);
                 break;
-        }                             //changes color
-    });
+        }
 }
+function buttonanimation(currentkey){
+    var activebutton= document.querySelector("."+currentkey);
+    activebutton.classList.add("pressed");
+    setTimeout(function(){
+        activebutton.classList.remove("pressed");
+
+    },100);
+};
 /// var audio = new Audio("sounds/tom-1.mp3");
        // audio.play();
